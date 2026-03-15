@@ -1,0 +1,725 @@
+
+
+Done, bro. I have updated both links.
+
+**Note:** I noticed a small typo in your WhatsApp link. You wrote `whatsapp.com`, so I corrected it to `whatsapp.com` so the button actually works when people click it.
+
+Here is the final, ready-to-use code:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Financial Architect Blueprint</title>
+    
+    <!-- 
+        CRITICAL FOR ADS COMPLIANCE: 
+        Paste your Pixel Scripts here. 
+    -->
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(20, 20, 25, 0.7);
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --accent: #00ff9d;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --glass: blur(12px);
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(112, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.1) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+            padding-bottom: 100px; /* Space for footer */
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* --- CARDS --- */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass);
+            -webkit-backdrop-filter: var(--glass);
+            border: var(--border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: all;
+            z-index: 10;
+            position: relative;
+        }
+
+        .card.exit {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+            pointer-events: none;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        .highlight { color: var(--primary); font-weight: 700; }
+
+        /* --- PROGRESS BAR --- */
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            display: none; 
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #00a8ff 100%);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.5);
+        }
+
+        /* --- QUIZ OPTIONS --- */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 18px;
+            border-radius: 14px;
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .option-btn:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .option-icon {
+            margin-right: 15px;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .option-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .option-label {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        /* --- FLUENT STYLE FORM --- */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .form-input:focus {
+            border-color: var(--primary);
+            background: rgba(0,0,0,0.6);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.15);
+        }
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* --- CHECKBOX WRAPPER --- */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            text-align: left;
+            background: rgba(0, 242, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+            margin-right: 12px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        .checkbox-label {
+            font-size: 0.85rem;
+            color: #d0d0d0;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+        .checkbox-label a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .disclaimer {
+            font-size: 0.7rem;
+            color: #555;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        /* --- DYNAMIC RESULTS --- */
+        .result-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .result-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bridge-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .social-box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .telegram-btn { background: #0088cc; color: white; }
+        .wa-btn { background: #25D366; color: white; }
+
+        /* --- ADS COMPLIANCE FOOTER --- */
+        .footer-legal {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            line-height: 1.4;
+        }
+        .footer-legal a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+        }
+
+        /* --- INCOME DISCLAIMER BOX --- */
+        .compliance-notice {
+            background: rgba(255, 255, 0, 0.05);
+            border: 1px solid rgba(255, 255, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-align: left;
+        }
+
+        .loader {
+            display: none;
+            width: 48px;
+            height: 48px;
+            border: 5px solid #FFF;
+            border-bottom-color: var(--primary);
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.6rem; }
+            .card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- STEP 1: INTRO -->
+        <div class="card active" id="step-intro">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🧬</div>
+            <h1>The Financial<br><span class="highlight">Architect</span> Blueprint</h1>
+            <p>Most people fail financially because they use a strategy that doesn't match their personality. Discover your unique Money Archetype and skills required to build digital assets.</p>
+            <button class="btn btn-primary" onclick="nextStep('step-intro', 'step-q1')">START ASSESSMENT</button>
+        </div>
+
+        <!-- QUIZ LOGIC -->
+        <div class="progress-container" id="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <!-- Q1 -->
+        <div class="card" id="step-q1">
+            <h2>Q1 of 4</h2>
+            <p>What is your biggest frustration with traditional "work"?</p>
+            <div class="options-grid">
+                <!-- TYPE A -->
+                <div class="option-btn" onclick="handleAnswer(1, 'step-q2', 'A')">
+                    <span class="option-icon">🤖</span>
+                    <div class="option-content">
+                        <span class="option-label">The Bottleneck</span>
+                        <span class="option-text">I hate relying on others. I prefer systems I can control myself.</span>
+                    </div>
+                </div>
+                <!-- TYPE B -->
+                <div class="option-btn" onclick="handleAnswer(1, 'step-q2', 'B')">
+                    <span class="option-icon">🏠</span>
+                    <div class="option-content">
+                        <span class="option-label">The Time Thief</span>
+                        <span class="option-text">My work schedule steals time from my family. I want autonomy.</span>
+                    </div>
+                </div>
+                <!-- TYPE C -->
+                <div class="option-btn" onclick="handleAnswer(1, 'step-q2', 'C')">
+                    <span class="option-icon">🏝️</span>
+                    <div class="option-content">
+                        <span class="option-label">The Cage</span>
+                        <span class="option-text">I feel restricted. I want to ability to work from anywhere.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="card" id="step-q2">
+            <h2>Q2 of 4</h2>
+            <p>How do you feel about putting your face on the internet?</p>
+            <div class="options-grid">
+                <!-- TYPE A -->
+                <div class="option-btn" onclick="handleAnswer(2, 'step-q3', 'A')">
+                    <span class="option-icon">🕶️</span>
+                    <div class="option-content">
+                        <span class="option-label">Absolutely Not.</span>
+                        <span class="option-text">I prefer privacy. I want my business to operate in the background.</span>
+                    </div>
+                </div>
+                <!-- TYPE B -->
+                <div class="option-btn" onclick="handleAnswer(2, 'step-q3', 'B')">
+                    <span class="option-icon">😐</span>
+                    <div class="option-content">
+                        <span class="option-label">It's Unnecessary.</span>
+                        <span class="option-text">I don't mind it, but I'd rather focus on data and results.</span>
+                    </div>
+                </div>
+                <!-- TYPE C -->
+                <div class="option-btn" onclick="handleAnswer(2, 'step-q3', 'C')">
+                    <span class="option-icon">🧭</span>
+                    <div class="option-content">
+                        <span class="option-label">It Limits Me.</span>
+                        <span class="option-text">Being on camera ties me down. I want to be mobile.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="card" id="step-q3">
+            <h2>Q3 of 4</h2>
+            <p>What motivates you most when you think about "success"?</p>
+            <div class="options-grid">
+                <!-- TYPE A -->
+                <div class="option-btn" onclick="handleAnswer(3, 'step-q4', 'A')">
+                    <span class="option-icon">⚙️</span>
+                    <div class="option-content">
+                        <span class="option-label">Automation.</span>
+                        <span class="option-text">I love the idea of systems that run while I sleep.</span>
+                    </div>
+                </div>
+                <!-- TYPE B -->
+                <div class="option-btn" onclick="handleAnswer(3, 'step-q4', 'B')">
+                    <span class="option-icon">🛡️</span>
+                    <div class="option-content">
+                        <span class="option-label">Security.</span>
+                        <span class="option-text">Building long-term stability for my family.</span>
+                    </div>
+                </div>
+                <!-- TYPE C -->
+                <div class="option-btn" onclick="handleAnswer(3, 'step-q4', 'C')">
+                    <span class="option-icon">🌍</span>
+                    <div class="option-content">
+                        <span class="option-label">Location Freedom.</span>
+                        <span class="option-text">The ability to travel and work from anywhere.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="card" id="step-q4">
+            <h2>Q4 of 4</h2>
+            <p>What is your experience with new technology tools?</p>
+            <div class="options-grid">
+                <!-- TYPE A -->
+                <div class="option-btn" onclick="handleAnswer(4, 'step-optin', 'A')">
+                    <span class="option-icon">🚀</span>
+                    <div class="option-content">
+                        <span class="option-label">Early Adopter.</span>
+                        <span class="option-text">I enjoy testing the latest software.</span>
+                    </div>
+                </div>
+                <!-- TYPE B -->
+                <div class="option-btn" onclick="handleAnswer(4, 'step-optin', 'B')">
+                    <span class="option-icon">🛠️</span>
+                    <div class="option-content">
+                        <span class="option-label">Pragmatic.</span>
+                        <span class="option-text">I just want the simplest tool that works.</span>
+                    </div>
+                </div>
+                <!-- TYPE C -->
+                <div class="option-btn" onclick="handleAnswer(4, 'step-optin', 'C')">
+                    <span class="option-icon">💡</span>
+                    <div class="option-content">
+                        <span class="option-label">Strategic.</span>
+                        <span class="option-text">I use tech to leverage my time.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: OPT-IN FORM -->
+        <div class="card" id="step-optin">
+            <h2>Unlock Your<br><span class="highlight">Custom Blueprint</span></h2>
+            <p>Enter your details to generate your personalized strategy and access training.</p>
+            
+            <form id="leadForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-input" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-input" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">WhatsApp Number (Optional)</label>
+                    <input type="tel" name="phone" class="form-input" placeholder="+1 (555) 000-0000">
+                </div>
+                
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="wa_optin" name="wa_optin">
+                    <label for="wa_optin" class="checkbox-label">
+                        I agree to receive <strong>educational updates</strong> via WhatsApp. I understand I can opt-out anytime.
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">UNLOCK MY RESULTS 🚀</button>
+                <div class="disclaimer">
+                    By submitting, you agree to receive communications from us. You may opt-out at any time.
+                </div>
+            </form>
+        </div>
+
+        <!-- LOADING SPINNER -->
+        <div class="card" id="step-loading" style="text-align: center; padding: 60px;">
+            <h2>Analyzing Profile...</h2>
+            <div class="loader" style="display: block; margin: 40px auto;"></div>
+            <p id="loading-text">Identifying Dominant Archetype...</p>
+        </div>
+
+        <!-- STEP 4: DYNAMIC RESULTS -->
+        <div class="card" id="step-results">
+            
+            <!-- RESULT TYPE A -->
+            <div id="result-A" class="result-section">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🕶️</div>
+                <h1>You Are The<br><span class="highlight">Stealth Operator</span></h1>
+                <p>Your dominant trait is **Autonomy**. You prefer to operate behind the scenes, controlling systems without needing validation or fame.</p>
+                <div class="bridge-box">
+                    <h3>Why this is your moment:</h3>
+                    <p style="margin-bottom: 10px; color: #ccc;">Traditional "influencer" marketing doesn't suit your style. You value efficiency over attention.</p>
+                    <p style="font-size: 0.95rem; margin-bottom: 0;">
+                        The <strong>AI Marketers Club</strong> curriculum focuses on "Faceless Marketing" strategies. You will learn how to use AI to generate content and traffic without showing your face.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RESULT TYPE B -->
+            <div id="result-B" class="result-section">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🏰</div>
+                <h1>You Are The<br><span class="highlight">Sovereign Builder</span></h1>
+                <p>Your dominant trait is **Security**. You are motivated by building a stable foundation for your family and protecting your future.</p>
+                <div class="bridge-box">
+                    <h3>Why this is your moment:</h3>
+                    <p style="margin-bottom: 10px; color: #ccc;">Relying on a single salary is risky. You need digital assets that provide security.</p>
+                    <p style="font-size: 0.95rem; margin-bottom: 0;">
+                        The <strong>AI Marketers Club</strong> teaches you how to build affiliate funnels and content systems. This is an educational resource to help you understand digital income streams.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RESULT TYPE C -->
+            <div id="result-C" class="result-section">
+                <div style="font-size: 3rem; margin-bottom: 10px;">🌴</div>
+                <h1>You Are The<br><span class="highlight">Roaming Architect</span></h1>
+                <p>Your dominant trait is **Freedom**. You want to be unchained from a desk and value the ability to work from anywhere in the world.</p>
+                <div class="bridge-box">
+                    <h3>Why this is your moment:</h3>
+                    <p style="margin-bottom: 10px; color: #ccc;">You cannot travel if you are tied to a physical location or a camera schedule.</p>
+                    <p style="font-size: 0.95rem; margin-bottom: 0;">
+                        The <strong>AI Marketers Club</strong> training includes the "7-Minute Workday" framework, designed to help you manage your business while traveling.
+                    </p>
+                </div>
+            </div>
+
+            <!-- COMPLIANCE BOX -->
+            <div class="compliance-notice">
+                <strong>IMPORTANT EARNING DISCLAIMER:</strong> The AI Marketers Club is a training and educational course. We are not a business opportunity. The results mentioned above (John Crestani's) are extraordinary and not typical. Success requires hard work, dedication, and a working knowledge of marketing. We do not guarantee any level of income.
+            </div>
+
+            <p style="font-size: 0.9rem; margin-bottom: 20px;">
+                Your specific profile has been unlocked. Access to full training below.
+            </p>
+
+            <!-- MAIN CTA BUTTON WITH YOUR LINK -->
+            <a href="https://cb.johncrestani.tv/optin1758568277173?hop=dharmadevr&hopId=d8882506-b9a4-4811-982d-89e8bdc12929" target="_blank" class="btn btn-primary">
+                👉 Access The Full Training
+            </a>
+
+            <!-- COMMUNITY SECTION WITH UPDATED LINKS -->
+            <div class="social-box">
+                <p style="margin-bottom: 15px; font-weight: 700; color: #fff;">Join The "Inner Circle" (Free)</p>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; color: #ccc;">Network with other students.</p>
+                
+                <!-- TELEGRAM LINK UPDATED -->
+                <a href="https://t.me/+g75S5v8sHKhmNDBl" target="_blank" class="btn social-btn telegram-btn">
+                    <span>💬</span> Join Telegram Channel
+                </a>
+                
+                <!-- WHATSAPP LINK UPDATED -->
+                <a href="https://chat.whatsapp.com/D3qvbUEK9iO736ZlngmOOl" target="_blank" class="btn social-btn wa-btn">
+                    <span>✅</span> Join WhatsApp Group
+                </a>
+            </div>
+        </div>
+
+        <!-- ADS COMPLIANT FOOTER -->
+        <footer class="footer-legal">
+            This site is not a part of Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc.<br><br>
+            This site is a participant in the ClickBank Affiliate Program. As a ClickBank Associate, we earn from qualifying purchases. We are not the creators of the AI Marketers Club course.<br><br>
+            Earnings Disclaimer: We make every effort to ensure that we accurately represent these products and services and their potential for income. Earning and Income statements made by our company and its customers are estimates of what we think you can possibly earn. There is no guarantee you will make these levels of income and you accept the risk that earnings and income statements differ by individual.<br><br>
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+        </footer>
+
+    </div>
+
+    <script>
+        // SCORING LOGIC
+        let scores = { A: 0, B: 0, C: 0 };
+
+        function nextStep(currentId, nextId) {
+            const current = document.getElementById(currentId);
+            const next = document.getElementById(nextId);
+            
+            current.classList.add('exit');
+            setTimeout(() => {
+                current.classList.remove('active', 'exit');
+                next.classList.add('active');
+                
+                if(nextId !== 'step-intro' && nextId !== 'step-optin' && nextId !== 'step-loading' && nextId !== 'step-results') {
+                    document.getElementById('progress-container').style.display = 'block';
+                    updateProgress(nextId);
+                } else if (nextId === 'step-optin') {
+                    document.getElementById('progress-container').style.display = 'none';
+                }
+            }, 400);
+        }
+
+        function handleAnswer(qNum, nextId, type) {
+            if(scores[type] !== undefined) {
+                scores[type]++;
+                console.log('Score Update:', type, scores); // Debug line for you
+            }
+            nextStep(`step-q${qNum}`, nextId);
+        }
+
+        function updateProgress(stepId) {
+            const bar = document.getElementById('progress-bar');
+            let width = 0;
+            if(stepId === 'step-q1') width = '25%';
+            if(stepId === 'step-q2') width = '50%';
+            if(stepId === 'step-q3') width = '75%';
+            if(stepId === 'step-q4') width = '100%';
+            bar.style.width = width;
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            
+            // Placeholder for Analytics/Conversion Pixel
+            // fbq('track', 'Lead'); 
+            
+            nextStep('step-optin', 'step-loading');
+            
+            setTimeout(() => {
+                const loadingText = document.getElementById('loading-text');
+                loadingText.innerText = "Finalizing Strategy...";
+            }, 1000);
+
+            setTimeout(() => {
+                const winningType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+                console.log('Winner:', winningType, scores); // Debug line for you
+                document.querySelectorAll('.result-section').forEach(el => el.classList.remove('active'));
+                const winningElement = document.getElementById(`result-${winningType}`);
+                if(winningElement) {
+                    winningElement.classList.add('active');
+                }
+                
+                // Placeholder for Analytics/Conversion Pixel
+                // fbq('track', 'Purchase'); or 'CompleteRegistration'
+                
+                nextStep('step-loading', 'step-results');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
+```
